@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | The Last Page</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+        <div class="login-card">
+
+            <div class="login-heading">
+                <span>BEGIN A NEW CHAPTER</span>
+
+                <h1>Create<br>your space.</h1>
+
+                <p>Your beautiful memories deserve a place.</p>
+            </div>
+
+           <form class="login-form" method="POST" action="/register">
+
+    <label>Username</label>
+    <input type="text" name="username"
+           placeholder="Choose a username" required>
+
+    <label>Password</label>
+    <input type="password" name="password"
+           placeholder="Create a password" required>
+
+    <label>Confirm Password</label>
+    <input type="password" name="confirm_password"
+           placeholder="Enter password again" required>
+
+    <button type="submit">
+        Create My Journal →
+    </button>
+
+</form>
+
+            <div class="register-link">
+                <p>Already have an account?</p>
+                <a href="/login">Login here</a>
+            </div>
+
+        </div>
+
+        <p class="login-footer">
+            A new chapter begins with a memory. ♡
+        </p>
+
+    </div>
+
+</body>
+</html>

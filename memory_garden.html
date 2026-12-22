@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Memory Garden | The Last Page</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='garden.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="garden-nav">
+
+        <a href="/dashboard" class="logo">The Last Page.</a>
+
+        <div class="nav-right">
+            <span class="garden-nav-label">MY PERSONAL GARDEN</span>
+            <a href="/dashboard" class="back-link">← Journal</a>
+        </div>
+
+    </nav>
+
+
+    <main class="garden-container">
+
+        <!-- INTRODUCTION -->
+
+        <header class="garden-header">
+
+            <span class="eyebrow">A PLACE TO KEEP WHAT MATTERS</span>
+
+            <h1>Where memories <i>grow.</i></h1>
+
+            <p>
+                Every chapter of your life deserves a place to bloom.
+            </p>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- MAIN GARDEN -->
+
+        <section class="garden-world">
+
+            <!-- SKY -->
+
+            <div class="garden-sky">
+
+                <div class="garden-sun"></div>
+<div class="fog-layer"></div>
+<div class="snowfall"></div>
+
+                <div class="garden-cloud cloud-one"></div>
+                <div class="garden-cloud cloud-two"></div>
+
+                <div class="garden-intro">
+
+                    <span>YOUR LITTLE WORLD</span>
+
+                    <h2>A garden of memories</h2>
+
+                    <p>
+                        Take a walk through the moments
+                        that made you who you are.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LANDSCAPE -->
+
+            <div class="garden-landscape">
+
+                <div class="distant-hill hill-one"></div>
+                <div class="distant-hill hill-two"></div>
+
+                <div class="garden-grass"></div>
+
+                <!-- PATHWAY -->
+
+                <div class="garden-pathway"></div>
+
+
+                <!-- DECORATIVE FLOWERS -->
+
+                <div class="garden-flower flower-one"></div>
+                <div class="garden-flower flower-two"></div>
+                <div class="garden-flower flower-three"></div>
+                <div class="garden-flower flower-four"></div>
+                <div class="garden-flower flower-five"></div>
+
+
+                <!-- MEMORY COLLECTIONS -->
+
+<div class="memory-tree-area">
+
+    {% for seed in seeds %}
+
+    <div class="memory-tree-wrapper">
+
+        <!-- TREE AND COLLECTION DETAILS -->
+
+        <a href="{{ url_for('plant_detail', plant_id=seed.id) }}"
+           class="memory-tree-item">
+
+            <div class="tree-art {{ seed.stage_class }}">
+
+                <!-- Keep your existing botanical SVG here -->
+                <!-- Paste the complete <svg>...</svg> from your current code -->
+
+            </div>
+
+            <div class="memory-tree-info">
+
+                <h3>{{ seed.seed_name }}</h3>
+
+                <span class="tree-stage">
+                    {{ seed.growth_stage }}
+                </span>
+
+                <div class="memory-progress">
+                    <div class="memory-progress-fill"
+                         data-growth="{{ seed.growth_percentage }}">
+                    </div>
+                </div>
+
+                <small>
+                    {{ seed.memory_count }} / 50 memories
+                </small>
+
+            </div>
+
+        </a>
+
+        <!-- REMOVE SEED BUTTON -->
+
+        <form action="{{ url_for('delete_plant', plant_id=seed.id) }}"
+              method="POST"
+              onsubmit="return confirm('Remove this seed and all its memories permanently?');">
+
+            <button type="submit" class="remove-seed-btn">
+                ✕ Remove seed
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+
+    <!-- PLANT NEW SEED -->
+
+    <button class="planting-station"
+            type="button"
+            onclick="openSeedForm()">
+
+        <div class="planting-circle">
+            <span>+</span>
+        </div>
+
+        <h3>Plant something new</h3>
+
+        <p>Every chapter starts somewhere.</p>
+
+    </button>
+
+</div>
+
+
+                <!-- LANDSCAPE FOOTER -->
+
+               
+
+            
+        </section>
+
+    </main>
+
+
+    <!-- NEW MEMORY SEED POPUP -->
+
+    <div class="popup-overlay" id="seedPopup">
+
+        <div class="seed-form-card">
+
+            <button class="close-popup"
+                    type="button"
+                    onclick="closeSeedForm()">×</button>
+
+            <span>A NEW CHAPTER BEGINS</span>
+
+            <h2>Plant a memory seed.</h2>
+
+            <p>
+                Give your new collection a name.
+                Let it grow with every memory you preserve.
+            </p>
+
+            <form action="{{ url_for('add_plant') }}" method="POST">
+
+                <label for="seed_name">Collection name</label>
+
+                <input type="text"
+                       id="seed_name"
+                       name="seed_name"
+                       placeholder="Example: My College Days"
+                       maxlength="100"
+                       required>
+
+                <button type="submit" class="plant-submit">
+                    Plant My Seed
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openSeedForm() {
+            document.getElementById("seedPopup").style.display = "flex";
+        }
+
+        function closeSeedForm() {
+            document.getElementById("seedPopup").style.display = "none";
+        }
+
+        document.getElementById("seedPopup").addEventListener(
+            "click",
+            function(event) {
+                if (event.target === this) {
+                    closeSeedForm();
+                }
+            }
+        );
+
+        document.querySelectorAll(".memory-progress-fill").forEach(
+            function(bar) {
+                bar.style.width = bar.dataset.growth + "%";
+            }
+        );
+
+    </script>
+
+</body>
+</html>

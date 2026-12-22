@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Journal | The Last Page</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<!-- FLOATING THE KEEPER BUTTON -->
+
+
+
+
+<body>
+
+<!-- THE KEEPER FLOATING BUTTON -->
+
+<a href="/keeper" class="floating-keeper">
+    <img src="{{ url_for('static', filename='cat.jpg') }}"
+         alt="The Keeper">
+</a>
+    
+<nav class="navbar">
+
+    <a href="/" class="logo">The Last Page.</a>
+
+    <div class="nav-links">
+        <a href="#garden">My Garden</a>
+        <a href="#capsule">Time Capsule</a>
+        <a href="#highlights">Highlights</a>
+
+       
+    </div>
+
+    <a href="/login" class="logout">Log out ↗</a>
+
+</nav>
+    
+    <main>
+
+        
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome" id="home">
+
+            <div class="welcome-text">
+                <span class="eyebrow">A NEW DAY, A NEW PAGE</span>
+
+                <h1>
+    Welcome back,<br>
+    <span>{{ session['username'] }}.</span>
+</h1>
+
+
+
+                <p>
+                    Every little moment is a part of your story.
+                    What would you like to remember today?
+                </p>
+
+                <button type="button" onclick="window.location.href='/today-page'">
+    Open Today's Page ↗
+</button>
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="sun"></div>
+                <div class="journal">
+                    <span>MY LITTLE</span>
+                    <h2>Book of<br>Memories</h2>
+                    <p>♡ Est. Today</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        
+
+
+        <!-- MEMORY GARDEN -->
+        <section class="garden-section" id="garden">
+
+            <div class="section-heading">
+                <span>02 — YOUR LITTLE WORLD</span>
+                <h2>Your memory garden.</h2>
+                <p>Every memory plants a little flower here.</p>
+            </div>
+
+            <div class="garden">
+
+                <div class="garden-landscape">
+    <div class="garden-grass"></div>
+    <div class="garden-bush bush-one"></div>
+    <div class="garden-bush bush-two"></div>
+
+    <div class="garden-leaves">
+        <span>✿</span>
+        <span>❀</span>
+        <span>✿</span>
+        <span>❀</span>
+        <span>✿</span>
+        <span>❀</span>
+    </div>
+
+    <div class="flying-leaves">
+    <span>🍃</span>
+    <span>🍂</span>
+    <span>🍃</span>
+    <span>🍂</span>
+    <span>🍃</span>
+    <span>🍂</span>
+    <span>🍃</span>
+    <span>🍂</span>
+</div>
+
+    <div class="garden-pollen">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+                <div class="flower">🌷</div>
+                <div class="flower">🌼</div>
+                <div class="flower">🌸</div>
+                <div class="flower">🌻</div>
+                <div class="flower">🌺</div>
+                <div class="flower">🌿</div>
+
+                <p>Your garden is waiting to grow...</p>
+            <button onclick="window.location.href='/memory-garden'">
+    Enter My Garden →
+</button>
+            </div>
+
+        </section>
+
+
+        <!-- TIME CAPSULE -->
+        <section class="capsule-section" id="capsule">
+
+            
+
+
+<div class="capsule-waves">
+    <svg viewBox="0 0 1200 130" preserveAspectRatio="none">
+
+        <path class="sea-line line-one"
+              d="M-100 45 C0 5 100 85 200 45 S400 5 500 45 S700 85 800 45 S1000 5 1100 45 S1300 85 1400 45"/>
+
+        <path class="sea-line line-two"
+              d="M-100 65 C0 25 100 105 200 65 S400 25 500 65 S700 105 800 65 S1000 25 1100 65 S1300 105 1400 65"/>
+
+        <path class="sea-line line-three"
+              d="M-100 85 C0 45 100 125 200 85 S400 45 500 85 S700 125 800 85 S1000 45 1100 85 S1300 125 1400 85"/>
+
+        <path class="sea-line line-four"
+              d="M-100 25 C0 -15 100 65 200 25 S400 -15 500 25 S700 65 800 25 S1000 -15 1100 25 S1300 65 1400 25"/>
+
+    </svg>
+</div>
+
+            <div class="capsule-content">
+                <span>03 — A LETTER TO TOMORROW</span>
+
+                <h2>Dear future me...</h2>
+
+                <p>
+                    Write something today that your future self
+                    will love reading someday.
+                </p>
+
+                <button onclick="openCapsule()">
+                    Create a time capsule ↗
+                </button>
+            </div>
+
+            <div class="envelope">✉</div>
+
+        </section>
+
+
+        <!-- LITTLE THINGS -->
+        
+
+        <!-- LITTLE THINGS -->
+
+<section class="little-section" id="highlights">
+
+    <div class="section-heading">
+        <span>04 — THE LITTLE THINGS</span>
+        <h2>Things I don't want to forget.</h2>
+    </div>
+
+    <div class="little-grid">
+
+        <!-- LITTLE JOYS -->
+
+        <div class="little-card">
+            <span>♡</span>
+
+            <h3>Little joys</h3>
+
+            <p>{{ little_joys }}</p>
+        </div>
+
+
+        <!-- TODAY'S HIGHLIGHTS -->
+
+        <div class="little-card">
+            <span>☀</span>
+
+            <h3>Today's highlights</h3>
+
+            <p>{{ todays_highlights }}</p>
+        </div>
+
+
+        <!-- RANDOM THOUGHTS -->
+
+        <div class="little-card">
+            <span>✧</span>
+
+            <h3>Random thoughts</h3>
+
+            <p>{{ random_thoughts }}</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+         
+
+    </main>
+
+
+    <footer>
+        <h2>The Last Page.</h2>
+        <p>Some memories deserve to live forever. ♡</p>
+    </footer>
+
+
+   <script>
+
+    function openPage() {
+        window.location.href = "/create-memory";
+    }
+
+    function openCapsule() {
+        window.location.href = "/time-capsule";
+    }
+
+</script>
+</body>
+</html>

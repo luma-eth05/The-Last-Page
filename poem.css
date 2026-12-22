@@ -1,0 +1,939 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Parisienne&display=swap');
+
+
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: #eee9f7;
+
+    background:
+        radial-gradient(circle at 75% 10%, rgba(105, 100, 160, 0.2), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(83, 96, 145, 0.2), transparent 35%),
+        linear-gradient(135deg, #080d20, #111a32 50%, #17172e);
+
+    overflow-x: hidden;
+}
+
+
+/* ================= STARS ================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 100px 120px, #fff, transparent),
+        radial-gradient(2px 2px at 200px 80px, #d9d5ff, transparent),
+        radial-gradient(1px 1px at 300px 200px, #fff, transparent),
+        radial-gradient(2px 2px at 400px 50px, #fff, transparent);
+
+    background-size: 550px 250px;
+
+    animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+
+}
+
+
+/* ================= MOON ================= */
+
+.moon {
+    position: fixed;
+    top: 65px;
+    right: 100px;
+
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 35% 30%, #fffdf1, #e5ddc5 55%, #aaa7b8);
+
+    box-shadow:
+        0 0 25px rgba(255, 245, 210, 0.5),
+        0 0 70px rgba(221, 211, 255, 0.3),
+        0 0 130px rgba(191, 184, 255, 0.15);
+
+    z-index: 0;
+
+    animation: moonGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+
+    from {
+        box-shadow:
+            0 0 20px rgba(255, 245, 210, 0.4),
+            0 0 60px rgba(221, 211, 255, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 35px rgba(255, 245, 210, 0.7),
+            0 0 100px rgba(221, 211, 255, 0.4);
+    }
+
+}
+
+
+/* ================= LAYOUT ================= */
+
+.poem-layout {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.poem-sidebar {
+    width: 285px;
+    min-width: 285px;
+
+    min-height: 100vh;
+
+    padding: 30px 22px;
+
+    background: rgba(12, 17, 37, 0.82);
+
+    border-right: 1px solid rgba(218, 208, 255, 0.12);
+
+    backdrop-filter: blur(20px);
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* BRAND */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 40px;
+}
+
+.sidebar-brand img {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 1px solid #c8b9e6;
+}
+
+.sidebar-brand h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 23px;
+    font-weight: 600;
+
+    color: #eee4ff;
+}
+
+.sidebar-brand p {
+    font-size: 10px;
+    color: #aaa4c2;
+
+    margin-top: 3px;
+}
+
+
+/* NEW POEM BUTTON */
+
+.new-poem-btn {
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid rgba(210, 190, 255, 0.25);
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(111, 97, 161, 0.35),
+        rgba(72, 82, 139, 0.3)
+    );
+
+    color: #f3eaff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.new-poem-btn:hover {
+    background: rgba(155, 130, 205, 0.3);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 25px rgba(166, 140, 220, 0.15);
+}
+
+
+/* PREVIOUS POEMS */
+
+.previous-heading {
+    margin-top: 42px;
+    margin-bottom: 18px;
+
+    font-size: 10px;
+    letter-spacing: 2.5px;
+
+    color: #9990b9;
+}
+
+.previous-poems {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.poem-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 11px 10px;
+
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    transition: 0.3s;
+}
+
+.poem-item:hover {
+    background: rgba(174, 151, 219, 0.12);
+}
+
+.poem-item a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    text-decoration: none;
+
+    color: #d4cde7;
+
+    font-size: 12px;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.poem-item a span {
+    color: #cbb5f5;
+}
+
+.poem-item button {
+    border: none;
+    background: transparent;
+
+    color: #b7a8ca;
+
+    font-size: 19px;
+
+    cursor: pointer;
+}
+
+.poem-item button:hover {
+    color: #ff9da9;
+}
+
+.empty-sidebar {
+    font-size: 12px;
+    color: #77748d;
+    line-height: 1.7;
+}
+
+
+/* BACK BUTTON */
+
+.back-btn {
+    margin-top: auto;
+
+    padding: 13px 10px;
+
+    background: transparent;
+
+    border: 1px solid rgba(210, 190, 255, 0.15);
+    border-radius: 10px;
+
+    color: #c5b9dc;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+
+/* ================= MAIN ================= */
+
+.poem-main {
+    flex: 1;
+
+    padding: 65px 8%;
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    width: 100%;
+
+    position: relative;
+}
+
+.top-label {
+    text-align: center;
+
+    color: #b7a3d9;
+
+    font-size: 10px;
+    letter-spacing: 5px;
+
+    margin-bottom: 18px;
+}
+
+.poem-main > h1 {
+    text-align: center;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(38px, 5vw, 57px);
+
+    font-weight: 500;
+
+    color: #f4edff;
+
+    text-shadow: 0 0 25px rgba(197, 172, 255, 0.25);
+}
+
+.subtitle {
+    text-align: center;
+
+    margin-top: 12px;
+
+    color: #aaa5bd;
+
+    font-size: 13px;
+}
+
+
+/* ================= CAT ================= */
+
+.cat-section {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    margin: 45px auto;
+}
+
+.cat-section img {
+    width: 125px;
+    height: 125px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(211, 193, 240, 0.55);
+
+    box-shadow: 0 0 25px rgba(177, 153, 230, 0.2);
+
+    animation: catFloat 4s ease-in-out infinite;
+}
+
+@keyframes catFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+
+}
+
+.cat-message {
+    max-width: 280px;
+
+    padding: 18px 22px;
+
+    background: rgba(193, 174, 225, 0.09);
+
+    border: 1px solid rgba(220, 204, 255, 0.2);
+
+    border-radius: 20px 20px 20px 3px;
+
+    backdrop-filter: blur(15px);
+}
+
+.cat-message p {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-style: italic;
+
+    font-size: 19px;
+
+    line-height: 1.5;
+
+    color: #e6dcf7;
+}
+
+
+/* ================= CREATOR ================= */
+
+.poem-creator {
+    max-width: 750px;
+
+    margin: 35px auto;
+
+    padding: 35px;
+
+    background: rgba(25, 30, 58, 0.65);
+
+    border: 1px solid rgba(207, 187, 240, 0.16);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.poem-creator > h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 29px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    margin-bottom: 10px;
+
+    color: #eee4ff;
+}
+
+.creator-subtitle {
+    text-align: center;
+
+    font-size: 12px;
+
+    color: #aaa5bd;
+
+    margin-bottom: 28px;
+}
+
+
+/* OPTIONS */
+
+.poem-options {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+}
+
+.option-card {
+    cursor: pointer;
+}
+
+.option-card input {
+    display: none;
+}
+
+.option-card > div {
+    height: 100%;
+
+    padding: 22px 18px;
+
+    border-radius: 17px;
+
+    border: 1px solid rgba(206, 188, 239, 0.16);
+
+    background: rgba(255, 255, 255, 0.035);
+
+    transition: 0.3s;
+}
+
+.option-card:hover > div {
+    background: rgba(155, 133, 198, 0.12);
+
+    transform: translateY(-4px);
+}
+
+.option-card input:checked + div {
+    border-color: rgba(199, 168, 255, 0.7);
+
+    background: rgba(149, 121, 199, 0.15);
+
+    box-shadow: 0 0 25px rgba(171, 140, 224, 0.1);
+}
+
+.option-icon {
+    display: block;
+
+    font-size: 25px;
+
+    color: #cbb4f2;
+
+    margin-bottom: 12px;
+}
+
+.option-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 21px;
+
+    font-weight: 600;
+
+    color: #eee5ff;
+
+    margin-bottom: 8px;
+}
+
+.option-card p {
+    color: #aaa5bd;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+
+/* IDEA INPUT */
+
+.idea-section {
+    margin-top: 30px;
+}
+
+.idea-section label {
+    display: block;
+
+    font-size: 12px;
+
+    color: #d7c8ec;
+
+    margin-bottom: 12px;
+}
+
+.idea-section textarea {
+    width: 100%;
+
+    min-height: 125px;
+
+    resize: vertical;
+
+    padding: 17px;
+
+    background: rgba(8, 12, 29, 0.65);
+
+    border: 1px solid rgba(204, 184, 239, 0.18);
+
+    border-radius: 13px;
+
+    color: #eee7fa;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.idea-section textarea:focus {
+    border-color: #bba2e8;
+
+    box-shadow: 0 0 18px rgba(178, 151, 224, 0.1);
+}
+
+.idea-section textarea::placeholder {
+    color: #77748c;
+}
+
+
+/* GENERATE */
+
+.generate-btn {
+    display: block;
+
+    margin: 30px auto 0;
+
+    padding: 15px 35px;
+
+    border: 1px solid rgba(225, 206, 255, 0.35);
+
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #8272ad, #5c638f);
+
+    color: white;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.generate-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 30px rgba(158, 135, 211, 0.3);
+}
+
+.generate-btn:disabled {
+    opacity: 0.5;
+
+    cursor: wait;
+}
+
+.loading-text {
+    display: none;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #cbb9e8;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-style: italic;
+
+    font-size: 19px;
+
+    animation: loadingGlow 1.5s infinite alternate;
+}
+
+@keyframes loadingGlow {
+
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* ================= GENERATED POEM ================= */
+
+.generated-poem {
+    display: none;
+
+    max-width: 800px;
+
+    margin: 55px auto;
+
+    padding: 55px 65px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(31, 36, 65, 0.96),
+            rgba(21, 25, 49, 0.96)
+        );
+
+    border: 1px solid rgba(205, 187, 238, 0.2);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.25),
+        0 0 40px rgba(172, 148, 220, 0.06);
+}
+
+.poem-top-decoration {
+    text-align: center;
+
+    color: #c5a8ec;
+
+    font-size: 24px;
+
+    margin-bottom: 25px;
+}
+
+.poem-label {
+    text-align: center;
+
+    color: #a99bc8;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 25px;
+}
+
+.poem-title {
+    display: block;
+
+    width: 100%;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 1px solid rgba(207, 187, 239, 0.15);
+
+    padding-bottom: 15px;
+
+    margin-bottom: 35px;
+
+    text-align: center;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 36px;
+
+    font-weight: 600;
+
+    color: #f0e4ff;
+
+    outline: none;
+}
+
+.poem-title::placeholder {
+    color: #aaa0bd;
+}
+
+
+/* POEM TEXT */
+
+.poem-content {
+    min-height: 200px;
+
+    text-align: center;
+
+    font-family: 'Parisienne', cursive;
+
+    font-size: 27px;
+
+    line-height: 2;
+
+    color: #e8dff5;
+
+    white-space: pre-wrap;
+
+    outline: none;
+}
+
+.poem-content:focus {
+    border-left: 2px solid rgba(194, 167, 239, 0.5);
+
+    padding-left: 15px;
+}
+
+.poem-bottom-decoration {
+    text-align: center;
+
+    margin-top: 35px;
+
+    color: #bca3e5;
+
+    font-size: 20px;
+
+    letter-spacing: 8px;
+}
+
+
+/* ACTION BUTTONS */
+
+.poem-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 35px;
+
+    flex-wrap: wrap;
+}
+
+.save-btn,
+.again-btn {
+    padding: 13px 23px;
+
+    border-radius: 25px;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.save-btn {
+    border: none;
+
+    background: #a48bc9;
+
+    color: #171329;
+}
+
+.save-btn:hover {
+    background: #c5afe7;
+
+    transform: translateY(-2px);
+}
+
+.again-btn {
+    border: 1px solid rgba(207, 187, 239, 0.3);
+
+    background: transparent;
+
+    color: #e4d8f6;
+}
+
+.again-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+#saveMessage {
+    text-align: center;
+
+    margin-top: 20px;
+
+    color: #cbb8ed;
+
+    font-size: 12px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 850px) {
+
+    .poem-sidebar {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    .poem-main {
+        padding: 55px 25px;
+    }
+
+    .moon {
+        right: 35px;
+
+        width: 75px;
+        height: 75px;
+    }
+
+    .generated-poem {
+        padding: 35px 25px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .poem-layout {
+        flex-direction: column;
+    }
+
+    .poem-sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+    }
+
+    .previous-heading {
+        margin-top: 25px;
+    }
+
+    .back-btn {
+        margin-top: 25px;
+    }
+
+    .poem-options {
+        grid-template-columns: 1fr;
+    }
+
+    .cat-section {
+        flex-direction: column;
+    }
+
+    .poem-creator {
+        padding: 25px 18px;
+    }
+
+    .poem-main {
+        padding: 45px 18px;
+    }
+
+    .moon {
+        top: 160px;
+        right: 20px;
+
+        width: 55px;
+        height: 55px;
+    }
+
+    .poem-content {
+        font-size: 23px;
+    }
+
+}

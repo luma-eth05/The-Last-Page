@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Keeper | The Last Page</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='keeper.css') }}">
+</head>
+
+<body>
+
+<div class="keeper-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="keeper-sidebar">
+
+        <div class="sidebar-top">
+
+            <a href="{{ url_for('dashboard') }}" class="back-home">
+                ← The Last Page
+            </a>
+
+            <div class="keeper-brand">
+
+                <div class="keeper-icon">
+                    <img src="{{ url_for('static', filename='cat.jpg') }}"
+                         alt="The Keeper cat">
+                </div>
+
+                <div>
+                    <h2>The Keeper</h2>
+                    <p>Your little universe</p>
+                </div>
+
+            </div>
+
+            <!-- SIDEBAR ACTIONS -->
+
+            <div class="sidebar-actions">
+
+                <button type="button"
+                        class="sidebar-button new-chat"
+                        onclick="newConversation()">
+                    ✧ New Conversation
+                </button>
+
+                <button type="button"
+                        class="sidebar-button"
+                        onclick="openStory()">
+                    ♡ Create a Story
+                </button>
+
+                <button type="button"
+                        class="sidebar-button"
+                        onclick="openPoem()">
+                    ✧ Create a Poem
+                </button>
+
+            </div>
+
+            <!-- PREVIOUS CONVERSATIONS -->
+
+            <div class="conversation-section">
+
+                <h3>Previous Conversations</h3>
+
+                <div class="conversation-list" id="conversationList">
+
+                    {% for conversation in conversations %}
+
+<div class="conversation-item"
+     data-conversation-id="{{ conversation.id }}">
+
+    <button type="button"
+            class="conversation-open"
+            onclick="loadConversation('{{ conversation.id }}')">
+
+        <span>☾</span>
+
+        <span class="conversation-title">
+            {{ conversation.title }}
+        </span>
+
+    </button>
+
+    <button type="button"
+            class="delete-conversation"
+            title="Delete conversation"
+            onclick="deleteConversation('{{ conversation.id }}', this)">
+        ×
+    </button>
+
+</div>
+
+{% else %}
+
+<p class="empty-conversations">
+    Your conversations will appear here...
+</p>
+
+{% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <p>Somewhere between dreams and memories...</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-backdrop"
+     id="sidebarBackdrop"
+     onclick="closeSidebar()">
+</div>
+
+
+    <!-- MAIN CHAT AREA -->
+
+    <main class="chat-area">
+
+        <!-- DREAMY BACKGROUND -->
+
+        <div class="night-background">
+
+            <div class="stars" id="stars"></div>
+
+            <div class="moon"></div>
+
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="cloud cloud-three"></div>
+
+        </div>
+
+
+       
+
+        <!-- HEADER -->
+
+        <header class="chat-header">
+
+            <button type="button"
+        class="sidebar-toggle"
+        id="sidebarToggle"
+        onclick="toggleSidebar()"
+        aria-label="Toggle sidebar">
+    ☰
+</button>
+
+            <div>
+                <h2>The Keeper's Corner</h2>
+                <p>A quiet place for your thoughts and memories.</p>
+            </div>
+
+            <div class="online-status">
+                <span class="status-dot"></span>
+                Here with you
+            </div>
+
+        </header>
+
+
+        <!-- CHAT CONTENT -->
+
+        <section class="chat-content">
+
+            <!-- WELCOME SCREEN -->
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-cat">
+
+                    <img src="{{ url_for('static', filename='cat.jpg') }}"
+                         alt="The Keeper">
+
+                </div>
+
+                <h1>Welcome to your little universe.</h1>
+
+                <p class="welcome-description">
+                    Every thought has a place here.
+                    Every memory has a story.
+                    And every story deserves to be remembered.
+                </p>
+
+                <p class="welcome-question">
+                    What would you like to talk about today?
+                </p>
+
+                <!-- SUGGESTIONS -->
+
+                <div class="suggestion-container">
+
+                    <button type="button"
+                            class="suggestion-card"
+                            onclick="sendSuggestion('Tell me something comforting.')">
+
+                        <span>☁</span>
+                        <p>Something comforting</p>
+
+                    </button>
+
+                    <button type="button"
+                            class="suggestion-card"
+                            onclick="sendSuggestion('Remind me of a beautiful memory.')">
+
+                        <span>♡</span>
+                        <p>A beautiful memory</p>
+
+                    </button>
+
+                    <button type="button"
+                            class="suggestion-card"
+                            onclick="sendSuggestion('Tell me a little story.')">
+
+                        <span>✧</span>
+                        <p>A little story</p>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+
+            <div class="messages-container" id="messagesContainer">
+
+            </div>
+
+
+            <!-- TYPING INDICATOR -->
+
+            <div class="typing-indicator"
+                 id="typingIndicator"
+                 style="display: none;">
+
+                <div class="cat-avatar">
+
+                    <img src="{{ url_for('static', filename='catandman.jpg') }}"
+                         alt="The Keeper">
+
+                </div>
+
+                <div class="typing-bubble">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MESSAGE INPUT -->
+
+        <footer class="chat-footer">
+
+            <form id="chatForm">
+
+                <div class="message-box">
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Write something to The Keeper..."
+                        rows="1"
+                        required></textarea>
+
+                    <button type="submit"
+                            class="send-button"
+                            id="sendButton"
+                            title="Send message">
+                        ↑
+                    </button>
+
+                </div>
+
+                <p class="input-note">
+                    Your little thoughts are safe in this space.
+                </p>
+
+            </form>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let currentConversationId = null;
+
+const chatForm = document.getElementById("chatForm");
+const messageInput = document.getElementById("messageInput");
+
+const messagesContainer =
+    document.getElementById("messagesContainer");
+
+const welcomeScreen =
+    document.getElementById("welcomeScreen");
+
+const typingIndicator =
+    document.getElementById("typingIndicator");
+
+const sendButton =
+    document.getElementById("sendButton");
+
+
+// ==========================================
+// TWINKLING STARS
+// ==========================================
+
+const starContainer = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    star.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    starContainer.appendChild(star);
+
+}
+
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+
+function openStory() {
+    window.location.href = "/keeper/story";
+}
+
+function openPoem() {
+    window.location.href = "/keeper/poem";
+}
+
+
+// ==========================================
+// ADD MESSAGE
+// ==========================================
+
+function addMessage(message, role) {
+
+    welcomeScreen.style.display = "none";
+
+    const messageRow = document.createElement("div");
+
+    messageRow.className =
+        role === "user"
+            ? "message-row user-row"
+            : "message-row assistant-row";
+
+
+    if (role === "assistant") {
+
+        const cat = document.createElement("div");
+
+        cat.className = "cat-avatar";
+
+        const image = document.createElement("img");
+
+        image.src = "{{ url_for('static', filename='catandman.jpg') }}";
+
+        image.alt = "The Keeper";
+
+        cat.appendChild(image);
+
+        messageRow.appendChild(cat);
+
+    }
+
+
+    const bubble = document.createElement("div");
+
+    bubble.className =
+        role === "user"
+            ? "message-bubble user-message"
+            : "message-bubble assistant-message";
+
+
+    const messageText = document.createElement("p");
+
+    messageText.textContent = message;
+
+    bubble.appendChild(messageText);
+
+    messageRow.appendChild(bubble);
+
+    messagesContainer.appendChild(messageRow);
+
+    messagesContainer.scrollTop =
+        messagesContainer.scrollHeight;
+
+}
+
+
+// ==========================================
+// SEND MESSAGE
+// ==========================================
+
+chatForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = messageInput.value.trim();
+
+    if (!message || sendButton.disabled) return;
+
+    addMessage(message, "user");
+
+    messageInput.value = "";
+    messageInput.style.height = "auto";
+
+    typingIndicator.style.display = "flex";
+
+    sendButton.disabled = true;
+
+
+    try {
+
+        const response = await fetch("/keeper/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                message: message,
+                conversation_id: currentConversationId
+
+            })
+
+        });
+
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error || "Something went wrong."
+            );
+
+        }
+
+
+        currentConversationId = data.conversation_id;
+
+        addMessage(data.reply, "assistant");
+
+        updateConversationList(
+            currentConversationId,
+            message
+        );
+
+    }
+
+    catch (error) {
+
+        console.error("Keeper error:", error);
+
+        addMessage(
+            "I'm sorry, something went wrong. Please try again.",
+            "assistant"
+        );
+
+    }
+
+    finally {
+
+        typingIndicator.style.display = "none";
+
+        sendButton.disabled = false;
+
+        messageInput.focus();
+
+    }
+
+});
+
+
+// ==========================================
+// SUGGESTIONS
+// ==========================================
+
+function sendSuggestion(text) {
+
+    messageInput.value = text;
+
+    chatForm.requestSubmit();
+
+}
+
+
+// ==========================================
+// NEW CONVERSATION
+// ==========================================
+
+function newConversation() {
+
+    // Start a fresh conversation
+    currentConversationId = null;
+
+    // Clear previous messages
+    messagesContainer.innerHTML = "";
+
+    // Show welcome screen
+    welcomeScreen.style.display = "flex";
+
+    // Clear input
+    messageInput.value = "";
+    messageInput.style.height = "auto";
+
+    // Hide typing indicator
+    typingIndicator.style.display = "none";
+
+    // Close mobile sidebar
+    closeSidebar();
+
+    // Return to chat area
+    setTimeout(() => {
+        messageInput.focus();
+    }, 350);
+
+}
+
+
+// ==========================================
+// LOAD PREVIOUS CONVERSATION
+// ==========================================
+
+async function loadConversation(conversationId) {
+
+    try {
+
+        const response = await fetch(
+            `/keeper/conversation/${conversationId}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error || "Unable to load conversation."
+            );
+
+        }
+
+
+        currentConversationId = conversationId;
+
+        messagesContainer.innerHTML = "";
+
+        welcomeScreen.style.display = "none";
+
+
+        data.messages.forEach(function(message) {
+
+            addMessage(
+                message.message,
+                message.role
+            );
+
+        });
+
+
+        requestAnimationFrame(() => {
+    messagesContainer.scrollTo({
+        top: messagesContainer.scrollHeight,
+        behavior: "smooth"
+    });
+});
+
+    }
+
+    catch (error) {
+
+        console.error("Conversation loading error:", error);
+
+        alert("Unable to open this conversation.");
+
+    }
+
+}
+
+
+// ==========================================
+// UPDATE CONVERSATION SIDEBAR
+// ==========================================
+
+function updateConversationList(conversationId, title) {
+
+    const conversationList = document.querySelector(".conversation-list");
+
+    if (!conversationList) return;
+
+    // Remove empty message
+    const emptyMessage = conversationList.querySelector(".empty-conversations");
+
+    if (emptyMessage) {
+        emptyMessage.remove();
+    }
+
+    // Avoid duplicate conversations
+    if (document.querySelector(`[data-conversation-id="${conversationId}"]`)) {
+        return;
+    }
+
+    // Conversation container
+    const item = document.createElement("div");
+
+    item.className = "conversation-item";
+    item.dataset.conversationId = conversationId;
+
+    // Open conversation button
+    const openButton = document.createElement("button");
+
+    openButton.className = "conversation-open";
+    openButton.type = "button";
+
+    const icon = document.createElement("span");
+    icon.textContent = "☾";
+
+    const titleElement = document.createElement("span");
+
+    titleElement.className = "conversation-title";
+    titleElement.textContent = title;
+
+    openButton.appendChild(icon);
+    openButton.appendChild(titleElement);
+
+    openButton.addEventListener("click", () => {
+        loadConversation(conversationId);
+    });
+
+    // Delete button
+    const deleteButton = document.createElement("button");
+
+    deleteButton.className = "delete-conversation";
+    deleteButton.type = "button";
+    deleteButton.textContent = "×";
+    deleteButton.title = "Delete conversation";
+
+    deleteButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        deleteConversation(conversationId, item);
+    });
+
+    item.appendChild(openButton);
+    item.appendChild(deleteButton);
+
+    conversationList.prepend(item);
+}
+
+// ==========================================
+// TEXTAREA AUTO RESIZE
+// ==========================================
+
+messageInput.addEventListener("input", function() {
+
+    this.style.height = "auto";
+
+    this.style.height =
+        Math.min(this.scrollHeight, 120) + "px";
+
+});
+
+
+// ==========================================
+// ENTER TO SEND
+// ==========================================
+
+messageInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+
+        event.preventDefault();
+
+        chatForm.requestSubmit();
+
+    }
+
+});
+
+// DELETE CONVERSATION
+
+async function deleteConversation(conversationId, button) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this conversation?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        const response = await fetch(
+            `/keeper/delete-conversation/${conversationId}`,
+            {
+                method: "POST"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to delete conversation.");
+        }
+
+        // Remove conversation from sidebar
+        const conversationItem = button.closest(".conversation-item");
+
+        conversationItem.remove();
+
+        // If the deleted conversation is currently open
+        if (String(currentConversationId) === String(conversationId)) {
+            newConversation();
+        }
+
+        // Show empty message if no conversations remain
+        const conversationList = document.getElementById("conversationList");
+
+        if (!conversationList.querySelector(".conversation-item")) {
+
+            conversationList.innerHTML = `
+                <p class="empty-conversations">
+                    Your conversations will appear here...
+                </p>
+            `;
+        }
+
+    } catch (error) {
+
+        console.error("Delete error:", error);
+
+        alert("Unable to delete this conversation.");
+
+    }
+}
+
+// =====================================
+// MOBILE SIDEBAR
+// =====================================
+
+const keeperLayout = document.querySelector(".keeper-layout");
+
+function toggleSidebar() {
+
+    keeperLayout.classList.toggle("sidebar-open");
+
+}
+
+function closeSidebar() {
+
+    keeperLayout.classList.remove("sidebar-open");
+
+}
+
+// Close sidebar after selecting a conversation
+
+const originalLoadConversation = loadConversation;
+
+loadConversation = async function(conversationId) {
+
+    closeSidebar();
+
+    await originalLoadConversation(conversationId);
+
+};
+
+// Close sidebar when selecting story or poem
+
+function openStory() {
+    closeSidebar();
+    window.location.href = "/keeper/story";
+}
+
+function openPoem() {
+    closeSidebar();
+    window.location.href = "/keeper/poem";
+}
+
+// Close using Escape key
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+
+});
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ plant.plant_name }} | The Last Page</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='garden.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="garden-nav">
+
+        <a href="/dashboard" class="logo">
+            The Last Page.
+        </a>
+
+        <a href="/memory-garden" class="back-link">
+            ← My Garden
+        </a>
+
+    </nav>
+
+
+    <main class="detail-page">
+
+
+        <!-- HERO SECTION -->
+
+        <header class="detail-hero">
+
+            <span class="detail-eyebrow">
+                A COLLECTION OF LITTLE MOMENTS
+            </span>
+
+            <h1>{{ plant.plant_name }}</h1>
+
+            <p>
+                Some moments deserve a place where they can grow forever.
+            </p>
+
+            <div class="hero-decoration">✦</div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                <div class="flash-message">
+
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- TREE GROWTH -->
+
+        <section class="detail-growth-section">
+
+            <div class="detail-tree-visual">
+
+                <div class="detail-tree-circle">
+
+                    <div class="detail-tree-illustration {{ growth_level }}">
+
+                        <div class="detail-tree-roots"></div>
+                        <div class="detail-tree-trunk"></div>
+
+                        <div class="detail-tree-branch branch-left"></div>
+                        <div class="detail-tree-branch branch-right"></div>
+
+                        <div class="detail-tree-leaves leaf-one"></div>
+                        <div class="detail-tree-leaves leaf-two"></div>
+                        <div class="detail-tree-leaves leaf-three"></div>
+                        <div class="detail-tree-leaves leaf-four"></div>
+                        <div class="detail-tree-leaves leaf-five"></div>
+
+                        <div class="detail-tree-seed"></div>
+
+                    </div>
+
+                </div>
+
+                <span class="tree-visual-caption">
+                    Growing with every little memory ♡
+                </span>
+
+            </div>
+
+
+            <div class="detail-growth-content">
+
+                <span class="detail-section-label">
+                    ITS GROWING JOURNEY
+                </span>
+
+                <h2>{{ growth_stage }}</h2>
+
+                <p>
+                    Every photograph you preserve adds another little
+                    piece to this growing collection.
+                </p>
+
+                <div class="detail-growth-bar">
+
+                    <div class="detail-growth-fill"
+                         data-growth="{{ growth_percentage }}">
+                    </div>
+
+                </div>
+
+                <div class="detail-growth-numbers">
+
+                    <strong>
+                        {{ memories|length }} / {{ max_memories }}
+                    </strong>
+
+                    <span>memories collected</span>
+
+                </div>
+
+                <p class="detail-growth-hint">
+
+                    {% if memories|length == 0 %}
+
+                        Your little seed is waiting for its first memory.
+
+                    {% elif memories|length == max_memories %}
+
+                        Your tree has reached its full growth! ♡
+
+                    {% else %}
+
+                        Keep collecting moments. Your tree is growing.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD MEMORY -->
+
+        <section class="detail-upload-section">
+
+            <div class="detail-heading">
+
+                <span class="detail-section-label">
+                    PRESERVE A MOMENT
+                </span>
+
+                <h2>Add a new memory.</h2>
+
+                <p>
+                    A photograph, a few words, and a moment worth keeping.
+                </p>
+
+            </div>
+
+
+            {% if memories|length < max_memories %}
+
+                <form
+                    class="detail-upload-form"
+                    action="{{ url_for('add_memory', plant_id=plant.id) }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    <label for="photo" class="detail-photo-upload">
+
+                        <div class="photo-preview-container">
+
+                            <img
+                                id="photoPreview"
+                                src=""
+                                alt="Selected photograph preview"
+                            >
+
+                            <span id="uploadPlaceholder">＋</span>
+
+                        </div>
+
+                        <strong id="uploadTitle">
+                            Choose your photograph
+                        </strong>
+
+                        <small id="uploadDescription">
+                            JPG, PNG or WEBP
+                        </small>
+
+                        <input
+                            type="file"
+                            name="photo"
+                            id="photo"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            required
+                        >
+
+                    </label>
+
+
+                    <div class="detail-quote-field">
+
+                        <label for="quote">
+                            Give this memory a little meaning.
+                        </label>
+
+                        <textarea
+                            name="quote"
+                            id="quote"
+                            rows="3"
+                            maxlength="1000"
+                            placeholder="I'll always remember this day because..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="detail-save-btn">
+                        Save this memory ♡
+                    </button>
+
+                </form>
+
+
+            {% else %}
+
+                <div class="detail-complete-card">
+
+                    <span>✦</span>
+
+                    <h3>A tree full of memories.</h3>
+
+                    <p>
+                        This collection has reached its maximum of
+                        {{ max_memories }} memories.
+                    </p>
+
+                    <a href="/memory-garden">
+                        Visit your garden →
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- MEMORY COLLECTION -->
+
+        <section class="detail-memories-section">
+
+            <div class="detail-heading">
+
+                <span class="detail-section-label">
+                    YOUR LITTLE COLLECTION
+                </span>
+
+                <h2>Moments worth keeping.</h2>
+
+                <p>
+                    Every picture holds a story of its own.
+                </p>
+
+            </div>
+
+
+            {% if memories %}
+
+                <div class="detail-memory-grid">
+
+                    {% for memory in memories %}
+
+                        <article class="detail-memory-card">
+
+                            <div class="detail-memory-image">
+
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' ~ memory.photo) }}"
+                                    alt="Saved memory"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+
+                            <div class="detail-memory-info">
+
+                                <p class="detail-memory-quote">
+                                    “{{ memory.quote }}”
+                                </p>
+
+                                <span class="detail-memory-date">
+                                    {{ memory.created_at.strftime('%d %b %Y') }}
+                                </span>
+
+
+                                <form
+                                    action="{{ url_for('delete_memory', memory_id=memory.id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to remove this memory?');"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="detail-delete-btn"
+                                    >
+                                        Remove
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+
+            {% else %}
+
+                <div class="detail-empty-state">
+
+                    <span>✿</span>
+
+                    <h3>Nothing has been planted here yet.</h3>
+
+                    <p>
+                        Save your first photograph and begin this collection.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+    </main>
+
+
+    <footer class="detail-footer">
+
+        The Last Page. <span>♡</span>
+        <p>Some moments never fade.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // GROWTH PROGRESS
+
+        document.querySelectorAll(".detail-growth-fill").forEach(
+            function(bar) {
+
+                const growth = Number(bar.dataset.growth);
+
+                bar.style.width = Math.min(
+                    Math.max(growth, 0), 100
+                ) + "%";
+
+            }
+        );
+
+
+        // IMAGE PREVIEW
+
+        const photoInput = document.getElementById("photo");
+        const preview = document.getElementById("photoPreview");
+        const placeholder = document.getElementById("uploadPlaceholder");
+        const uploadTitle = document.getElementById("uploadTitle");
+        const uploadDescription = document.getElementById("uploadDescription");
+
+        if (photoInput) {
+
+            photoInput.addEventListener("change", function() {
+
+                const file = this.files[0];
+
+                if (file) {
+
+                    if (preview.dataset.objectUrl) {
+                        URL.revokeObjectURL(preview.dataset.objectUrl);
+                    }
+
+                    const imageUrl = URL.createObjectURL(file);
+
+                    preview.src = imageUrl;
+                    preview.dataset.objectUrl = imageUrl;
+
+                    preview.style.display = "block";
+                    placeholder.style.display = "none";
+
+                    uploadTitle.textContent = file.name;
+                    uploadDescription.textContent = "Photograph selected";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

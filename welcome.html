@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Last Page</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="ambient-light"></div>
+
+    <main class="welcome-page">
+
+        <!-- Background image space -->
+        <div class="background-image">
+            <!-- Add your background image here later -->
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+
+            <div class="logo">
+                The Last Page<span>.</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#memories">Memories</a>
+                <a href="#memory-space">Memory Space</a>
+            </div>
+
+        </nav>
+
+        <!-- Welcome content -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="small-heading">
+                    A LITTLE SPACE FOR YOUR BIGGEST MEMORIES
+                </p>
+
+                <h1>
+                    Every moment<br>
+                    deserves to be<br>
+                    <span>remembered.</span>
+                </h1>
+
+                <p class="description">
+                    Some moments are too precious to fade away.
+                    Preserve your photographs, stories and little
+                    milestones in a place that belongs entirely to you.
+                </p>
+
+                <button class="start-button" id="startButton">
+                    Begin Your Journey
+                    <span>→</span>
+                </button>
+
+            </div>
+
+           <div class="hero-image">
+
+    <div class="flip-card" id="memoryCard">
+
+        <div class="flip-card-inner">
+
+            <!-- Front of card -->
+            <div class="flip-card-front">
+                <img src="{{ url_for('static', filename='family.jpg') }}" alt="A beautiful memory">
+                <div class="card-caption">A moment to remember ✧</div>
+            </div>
+
+            <!-- Back of card -->
+            <div class="flip-card-back">
+                <span class="quote-symbol">“</span>
+                <p id="memoryQuote">
+                    Some moments become memories
+                    before we even realise it.
+                </p>
+                <span class="quote-author">— The Last Page</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+        </section>
+
+        <!-- Bottom message -->
+        <footer class="footer">
+
+            <p>Made for moments worth keeping.</p>
+
+            <div class="footer-decoration">
+                ✦ &nbsp; ✧ &nbsp; ✦
+            </div>
+
+        </footer>
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="section-label">01 — ABOUT THE PROJECT</div>
+
+    <h2>Not just a gallery.<br>
+        <span>A place for your memories.</span>
+    </h2>
+
+    <p>
+        The Last Page is a personal digital memory journal designed
+        to preserve the moments that make life meaningful.
+        From photographs and personal stories to little milestones,
+        everything can find a place here.
+    </p>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="features-section" id="memories">
+
+    <div class="section-label">02 — WHAT YOU CAN DO</div>
+
+    <h2>Your memories, your way.</h2>
+
+    <div class="features-container">
+
+        <div class="feature-card">
+            <span>📷</span>
+            <h3>Save Moments</h3>
+            <p>Keep your favourite photographs and unforgettable moments together.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>✍️</span>
+            <h3>Write Stories</h3>
+            <p>Write down your thoughts, experiences and little stories.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>♡</span>
+            <h3>Meet the Keeper cat</h3>
+            <p>Your little guardian of memories, secrets, and stories — always here to listen, never to judge. ♡.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL SECTION -->
+
+<section class="final-section" id="memory-space">
+
+    <p>03 — YOUR STORY STARTS HERE</p>
+
+    <h2>Some memories deserve<br>
+        to live forever.</h2>
+
+    <button onclick="window.location.href='/login'">
+        Create Your Memory Space →
+    </button>
+
+</section>
+
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

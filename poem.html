@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Poetry Corner | The Keeper</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='poem.css') }}">
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<div class="poem-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="poem-sidebar">
+
+        <div class="sidebar-brand">
+
+            <img src="{{ url_for('static', filename='cat.jpg') }}"
+                 alt="The Keeper">
+
+            <div>
+                <h2>The Keeper</h2>
+                <p>Where little words live forever</p>
+            </div>
+
+        </div>
+
+
+        <button class="new-poem-btn" onclick="newPoem()">
+            + Write a New Poem
+        </button>
+
+
+        <div class="previous-heading">
+            YOUR POETRY COLLECTION
+        </div>
+
+
+        <div class="previous-poems">
+
+            {% for poem in poems %}
+
+            <div class="poem-item">
+
+                <a href="{{ url_for('open_keeper_poem', poem_id=poem.id) }}">
+                    <span>✧</span>
+                    {{ poem.title }}
+                </a>
+
+                <button class="delete-poem-btn"
+                        data-poem-id="{{ poem.id }}"
+                        title="Delete poem">
+                    ×
+                </button>
+
+            </div>
+
+            {% else %}
+
+            <p class="empty-sidebar">
+                Your little pieces of poetry will appear here...
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <button class="back-btn"
+                onclick="window.location.href='/keeper'">
+            ← Back to The Keeper
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="poem-main">
+
+        <div class="top-label">
+            ✦ THE LITTLE POETRY CORNER ✦
+        </div>
+
+
+        <h1>Whispers of the Heart</h1>
+
+        <p class="subtitle">
+            Some feelings are too beautiful to remain unspoken.
+        </p>
+
+
+        <!-- CAT -->
+
+        <div class="cat-section">
+
+            <img src="{{ url_for('static', filename='cat.jpg') }}"
+                 alt="The Keeper cat">
+
+            <div class="cat-message">
+                <p>
+                    "Every heart has a poem waiting to be written..."
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- POEM CREATOR -->
+
+        <section class="poem-creator">
+
+            <h2>What shall we write about?</h2>
+
+            <p class="creator-subtitle">
+                Choose where your inspiration comes from.
+            </p>
+
+
+            <div class="poem-options">
+
+                <label class="option-card">
+
+                    <input type="radio"
+                           name="poem_type"
+                           value="memory"
+                           checked>
+
+                    <div>
+
+                        <span class="option-icon">♡</span>
+
+                        <h3>From My Memories</h3>
+
+                        <p>
+                            Turn your treasured moments into poetry.
+                        </p>
+
+                    </div>
+
+                </label>
+
+
+                <label class="option-card">
+
+                    <input type="radio"
+                           name="poem_type"
+                           value="custom">
+
+                    <div>
+
+                        <span class="option-icon">✧</span>
+
+                        <h3>My Own Feelings</h3>
+
+                        <p>
+                            Give your thoughts and imagination a voice.
+                        </p>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+
+            <!-- CUSTOM IDEA -->
+
+            <div class="idea-section" id="ideaSection">
+
+                <label for="poemIdea">
+                    Tell me what your heart wants to express...
+                </label>
+
+                <textarea
+                    id="poemIdea"
+                    maxlength="1000"
+                    placeholder="Perhaps it's about a person, a place, a forgotten memory or a feeling..."></textarea>
+
+            </div>
+
+
+            <button class="generate-btn"
+                    id="generateBtn"
+                    onclick="generatePoem()">
+
+                ✨ Create My Poem
+
+            </button>
+
+
+            <p class="loading-text" id="loadingText">
+                The Keeper is gathering words from the stars...
+            </p>
+
+        </section>
+
+
+        <!-- GENERATED POEM -->
+
+        <section class="generated-poem" id="generatedPoem">
+
+            <div class="poem-top-decoration">
+                ☾ &nbsp; ✧ &nbsp; ♡ &nbsp; ✧ &nbsp; ☽
+            </div>
+
+
+            <div class="poem-label">
+                A POEM WRITTEN JUST FOR YOU
+            </div>
+
+
+            <input type="text"
+                   id="poemTitle"
+                   class="poem-title"
+                   placeholder="Your poem title">
+
+
+            <div id="poemContent"
+                 class="poem-content"
+                 contenteditable="true">
+            </div>
+
+
+            <div class="poem-bottom-decoration">
+                ✦ &nbsp; ✧ &nbsp; ✦
+            </div>
+
+
+            <div class="poem-actions">
+
+                <button class="save-btn" onclick="savePoem()">
+                    ♡ Save This Poem
+                </button>
+
+                <button class="again-btn" onclick="newPoem()">
+                    Write Another
+                </button>
+
+            </div>
+
+
+            <p id="saveMessage"></p>
+
+        </section>
+
+
+        <!-- SAVED POEM DATA -->
+
+        {% if selected_poem %}
+
+        <div id="savedPoemData"
+             data-title="{{ selected_poem.title | e }}"
+             hidden>
+
+            <div id="savedPoemText">{{ selected_poem.content }}</div>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* ===============================
+   POEM TYPE SELECTION
+================================ */
+
+const poemOptions = document.querySelectorAll(
+    'input[name="poem_type"]'
+);
+
+const ideaSection = document.getElementById("ideaSection");
+
+
+poemOptions.forEach(option => {
+
+    option.addEventListener("change", function () {
+
+        ideaSection.style.display =
+            this.value === "custom" ? "block" : "none";
+
+    });
+
+});
+
+
+ideaSection.style.display = "none";
+
+
+/* ===============================
+   NEW POEM
+================================ */
+
+function newPoem() {
+
+    document.getElementById("poemIdea").value = "";
+
+    document.getElementById("poemTitle").value = "";
+
+    document.getElementById("poemContent").innerText = "";
+
+    document.getElementById("generatedPoem").style.display = "none";
+
+    document.getElementById("saveMessage").innerText = "";
+
+    document.querySelector(
+        'input[name="poem_type"][value="memory"]'
+    ).checked = true;
+
+    ideaSection.style.display = "none";
+
+}
+
+
+/* ===============================
+   GENERATE POEM
+================================ */
+
+async function generatePoem() {
+
+    const poemType = document.querySelector(
+        'input[name="poem_type"]:checked'
+    ).value;
+
+    const idea = document.getElementById("poemIdea").value.trim();
+
+
+    if (poemType === "custom" && !idea) {
+
+        alert("Please share your inspiration first!");
+
+        return;
+
+    }
+
+
+    const button = document.getElementById("generateBtn");
+
+    const loading = document.getElementById("loadingText");
+
+
+    button.disabled = true;
+
+    loading.style.display = "block";
+
+    document.getElementById("generatedPoem").style.display = "none";
+
+
+    try {
+
+        const response = await fetch("/keeper/poem/generate", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                poem_type: poemType,
+
+                idea: idea
+
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error || "Unable to create your poem."
+            );
+
+        }
+
+
+        document.getElementById("poemTitle").value = data.title;
+
+        document.getElementById("poemContent").innerText = data.content;
+
+        document.getElementById("generatedPoem").style.display = "block";
+
+
+        document.getElementById("generatedPoem").scrollIntoView({
+            behavior: "smooth"
+        });
+
+
+    } catch (error) {
+
+        alert(error.message);
+
+    } finally {
+
+        button.disabled = false;
+
+        loading.style.display = "none";
+
+    }
+
+}
+
+
+/* ===============================
+   SAVE POEM
+================================ */
+
+async function savePoem() {
+
+    const title = document.getElementById("poemTitle").value.trim();
+
+    const content = document.getElementById("poemContent").innerText.trim();
+
+
+    if (!title || !content) {
+
+        alert("Your poem is empty!");
+
+        return;
+
+    }
+
+
+    try {
+
+        const response = await fetch("/keeper/poem/save", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                title: title,
+
+                content: content
+
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error || "Unable to save poem."
+            );
+
+        }
+
+
+        document.getElementById("saveMessage").innerText =
+            "♡ Your poem has found a home!";
+
+
+        setTimeout(() => {
+
+            window.location.reload();
+
+        }, 1000);
+
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+/* ===============================
+   DELETE POEM
+================================ */
+
+async function deletePoem(poemId) {
+
+    if (!confirm("Do you really want to erase this poem?")) {
+        return;
+    }
+
+
+    try {
+
+        const response = await fetch(
+            `/keeper/poem/delete/${poemId}`,
+            {
+                method: "POST"
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error || "Unable to delete poem."
+            );
+
+        }
+
+
+        window.location.reload();
+
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+/* DELETE BUTTON EVENTS */
+
+document.querySelectorAll(".delete-poem-btn").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        deletePoem(this.dataset.poemId);
+
+    });
+
+});
+
+
+/* ===============================
+   OPEN SAVED POEM
+================================ */
+
+const savedPoemData = document.getElementById("savedPoemData");
+
+
+if (savedPoemData) {
+
+    document.getElementById("generatedPoem").style.display = "block";
+
+    document.getElementById("poemTitle").value =
+        savedPoemData.dataset.title;
+
+    document.getElementById("poemContent").innerText =
+        document.getElementById("savedPoemText").innerText;
+
+}
+
+</script>
+
+</body>
+</html>

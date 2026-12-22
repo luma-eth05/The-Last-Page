@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create a Story | The Keeper</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='story.css') }}">
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<div class="story-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="story-sidebar">
+
+        <div class="sidebar-brand">
+
+            <img src="{{ url_for('static', filename='cat.jpg') }}"
+                 alt="The Keeper">
+
+            <div>
+                <h2>The Keeper</h2>
+                <p>Keeper of your little worlds</p>
+            </div>
+
+        </div>
+
+
+        <button class="new-story-btn" onclick="newStory()">
+            + Create New Story
+        </button>
+
+
+        <div class="previous-heading">
+            <span>YOUR STORIES</span>
+        </div>
+
+
+        <div class="previous-stories">
+
+            {% for story in stories %}
+
+            <div class="story-item">
+
+                <a href="{{ url_for('open_keeper_story', story_id=story.id) }}">
+                    <span>✧</span>
+                    {{ story.title }}
+                </a>
+
+                <button class="delete-story-btn"
+                        data-story-id="{{ story.id }}"
+                        title="Delete story">
+                    ×
+                </button>
+
+            </div>
+
+            {% else %}
+
+            <p class="empty-sidebar">
+                Your stories will appear here...
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <button class="back-btn"
+                onclick="window.location.href='/keeper'">
+            ← Back to The Keeper
+        </button>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="story-main">
+
+        <div class="top-label">
+            ✦ A LITTLE WORLD OF WORDS ✦
+        </div>
+
+        <h1>Let's Create a Story</h1>
+
+        <p class="subtitle">
+            Every memory holds a thousand untold stories.
+        </p>
+
+
+        <!-- CAT SECTION -->
+
+        <div class="cat-section">
+
+            <img src="{{ url_for('static', filename='cat.jpg') }}"
+                 alt="The Keeper cat">
+
+            <div class="cat-message">
+
+                <p>
+                    "Shall we write something magical tonight?"
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= STORY CREATOR ================= -->
+
+        <section class="story-creator">
+
+            <h2>Choose your inspiration</h2>
+
+
+            <div class="story-options">
+
+                <!-- MEMORY OPTION -->
+
+                <label class="option-card">
+
+                    <input type="radio"
+                           name="story_type"
+                           value="memory"
+                           checked>
+
+                    <div>
+
+                        <span class="option-icon">✧</span>
+
+                        <h3>From My Memories</h3>
+
+                        <p>
+                            Turn your saved memories into a dreamy story.
+                        </p>
+
+                    </div>
+
+                </label>
+
+
+                <!-- CUSTOM OPTION -->
+
+                <label class="option-card">
+
+                    <input type="radio"
+                           name="story_type"
+                           value="custom">
+
+                    <div>
+
+                        <span class="option-icon">☾</span>
+
+                        <h3>My Own Imagination</h3>
+
+                        <p>
+                            Create a story from an idea in your mind.
+                        </p>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+
+            <!-- STORY IDEA -->
+
+            <div class="idea-section" id="ideaSection">
+
+                <label for="storyIdea">
+                    Tell me what's on your mind...
+                </label>
+
+                <textarea
+                    id="storyIdea"
+                    placeholder="Once upon a time, in a little village beneath the stars..."
+                    maxlength="1000"></textarea>
+
+            </div>
+
+
+            <!-- GENERATE BUTTON -->
+
+            <button class="generate-btn"
+                    id="generateBtn"
+                    onclick="generateStory()">
+
+                ✨ Create My Story
+
+            </button>
+
+
+            <p class="loading-text" id="loadingText">
+                The Keeper is weaving your story...
+            </p>
+
+        </section>
+
+
+        <!-- ================= GENERATED STORY ================= -->
+
+        <section class="generated-story" id="generatedStory">
+
+            <div class="story-decoration">
+                ✦ ☾ ✦
+            </div>
+
+
+            <input type="text"
+                   id="storyTitle"
+                   class="story-title"
+                   placeholder="Your story title">
+
+
+            <div id="storyContent"
+                 class="story-content"
+                 contenteditable="true">
+            </div>
+
+
+            <div class="story-actions">
+
+                <button onclick="saveStory()"
+                        class="save-btn">
+
+                    ♡ Save This Story
+
+                </button>
+
+
+                <button onclick="newStory()"
+                        class="again-btn">
+
+                    Create Another
+
+                </button>
+
+            </div>
+
+
+            <p id="saveMessage"></p>
+
+        </section>
+
+
+        <!-- ================= SAVED STORY DATA ================= -->
+
+        {% if selected_story %}
+
+        <div id="savedStoryData"
+             data-title="{{ selected_story.title | e }}"
+             hidden>
+
+            <div id="savedStoryText">{{ selected_story.content }}</div>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* =================================
+   STORY TYPE SELECTION
+================================= */
+
+const storyOptions = document.querySelectorAll(
+    'input[name="story_type"]'
+);
+
+const ideaSection = document.getElementById("ideaSection");
+
+
+storyOptions.forEach(option => {
+
+    option.addEventListener("change", function () {
+
+        if (this.value === "custom") {
+
+            ideaSection.style.display = "block";
+
+        } else {
+
+            ideaSection.style.display = "none";
+
+        }
+
+    });
+
+});
+
+
+/* =================================
+   INITIAL STATE
+================================= */
+
+ideaSection.style.display = "none";
+
+
+/* =================================
+   NEW STORY
+================================= */
+
+function newStory() {
+
+    document.getElementById("storyIdea").value = "";
+
+    document.getElementById("storyTitle").value = "";
+
+    document.getElementById("storyContent").innerText = "";
+
+    document.getElementById("generatedStory").style.display = "none";
+
+    document.getElementById("saveMessage").innerText = "";
+
+    document.querySelector(
+        'input[name="story_type"][value="memory"]'
+    ).checked = true;
+
+    ideaSection.style.display = "none";
+
+}
+
+
+/* =================================
+   GENERATE STORY
+================================= */
+
+async function generateStory() {
+
+    const storyType = document.querySelector(
+        'input[name="story_type"]:checked'
+    ).value;
+
+    const idea = document.getElementById("storyIdea").value.trim();
+
+    if (storyType === "custom" && !idea) {
+
+        alert("Please tell me your story idea first!");
+
+        return;
+
+    }
+
+
+    const button = document.getElementById("generateBtn");
+
+    const loading = document.getElementById("loadingText");
+
+
+    button.disabled = true;
+
+    loading.style.display = "block";
+
+    document.getElementById("generatedStory").style.display = "none";
+
+
+    try {
+
+        const response = await fetch("/keeper/story/generate", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                story_type: storyType,
+
+                idea: idea
+
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error || "Unable to create your story."
+            );
+
+        }
+
+
+        document.getElementById("storyTitle").value = data.title;
+
+        document.getElementById("storyContent").innerText = data.content;
+
+        document.getElementById("generatedStory").style.display = "block";
+
+
+        document.getElementById("generatedStory").scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+
+    } catch (error) {
+
+        alert(error.message);
+
+    } finally {
+
+        button.disabled = false;
+
+        loading.style.display = "none";
+
+    }
+
+}
+
+
+/* =================================
+   SAVE STORY
+================================= */
+
+async function saveStory() {
+
+    const title = document.getElementById("storyTitle").value.trim();
+
+    const content = document.getElementById("storyContent").innerText.trim();
+
+
+    if (!title || !content) {
+
+        alert("Your story is empty!");
+
+        return;
+
+    }
+
+
+    try {
+
+        const response = await fetch("/keeper/story/save", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                title: title,
+
+                content: content
+
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error || "Unable to save story."
+            );
+
+        }
+
+
+        document.getElementById("saveMessage").innerText =
+            "♡ Your story has been saved!";
+
+
+        setTimeout(() => {
+
+            window.location.reload();
+
+        }, 1000);
+
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+/* =================================
+   DELETE STORY
+================================= */
+
+async function deleteStory(storyId) {
+
+    if (!confirm("Are you sure you want to erase this story?")) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response = await fetch(
+            `/keeper/story/delete/${storyId}`,
+            {
+                method: "POST"
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.error || "Unable to delete story."
+            );
+
+        }
+
+
+        window.location.reload();
+
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+/* =================================
+   DELETE BUTTON EVENTS
+================================= */
+
+document.querySelectorAll(".delete-story-btn").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const storyId = this.dataset.storyId;
+
+        deleteStory(storyId);
+
+    });
+
+});
+
+
+/* =================================
+   LOAD PREVIOUSLY SAVED STORY
+================================= */
+
+const savedStoryData = document.getElementById("savedStoryData");
+
+
+if (savedStoryData) {
+
+    document.getElementById("generatedStory").style.display = "block";
+
+
+    document.getElementById("storyTitle").value =
+        savedStoryData.dataset.title;
+
+
+    document.getElementById("storyContent").innerText =
+        document.getElementById("savedStoryText").innerText;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Midnight Journal | The Last Page</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b1424, #17243a, #101a2c);
+            font-family: 'DM Sans', sans-serif;
+            color: #f3ead9;
+            overflow-x: hidden;
+        }
+
+        /* FIXED NIGHT SKY */
+        .night-sky {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .moon {
+            position: absolute;
+            top: 65px;
+            right: 12%;
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            z-index: 3;
+            overflow: hidden;
+            background: radial-gradient(circle at 30% 35%, #fffef0 0%, #f5edce 35%, #d9d0ae 75%, #a9a58e 100%);
+            box-shadow: 0 0 15px 5px rgba(255,248,215,.65), 0 0 40px 15px rgba(255,240,190,.35), 0 0 90px 35px rgba(255,235,180,.18);
+            animation: moonGlow 4s ease-in-out infinite alternate;
+        }
+
+        .moon::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 25% 30%, rgba(130,120,95,.22) 0 5%, transparent 6%),
+                radial-gradient(circle at 65% 22%, rgba(130,120,95,.18) 0 8%, transparent 9%),
+                radial-gradient(circle at 45% 60%, rgba(130,120,95,.20) 0 10%, transparent 11%),
+                radial-gradient(circle at 75% 70%, rgba(130,120,95,.16) 0 6%, transparent 7%),
+                radial-gradient(circle at 20% 75%, rgba(130,120,95,.15) 0 4%, transparent 5%);
+            opacity: .8;
+        }
+
+        @keyframes moonGlow {
+            from { box-shadow: 0 0 15px 5px rgba(255,248,215,.55), 0 0 40px 15px rgba(255,240,190,.3), 0 0 70px 25px rgba(255,235,180,.12); }
+            to { box-shadow: 0 0 25px 10px rgba(255,248,215,.8), 0 0 60px 25px rgba(255,240,190,.5), 0 0 110px 45px rgba(255,235,180,.25); }
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 10% 20%, white 99%, transparent),
+                radial-gradient(2px 2px at 25% 70%, white 99%, transparent),
+                radial-gradient(3px 3px at 40% 35%, #fff4ce 99%, transparent),
+                radial-gradient(2px 2px at 60% 15%, white 99%, transparent),
+                radial-gradient(2px 2px at 75% 60%, white 99%, transparent),
+                radial-gradient(3px 3px at 90% 30%, #fff4ce 99%, transparent),
+                radial-gradient(2px 2px at 50% 85%, white 99%, transparent);
+            background-size: 350px 300px;
+            animation: starTwinkle 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes starTwinkle {
+            0% { opacity: .35; filter: brightness(.7); }
+            50% { opacity: 1; filter: brightness(1.8); }
+            100% { opacity: .55; filter: brightness(1); }
+        }
+
+        .smoke-cloud {
+            position: absolute;
+            left: -500px;
+            width: 420px;
+            height: 130px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(190,205,225,.24), rgba(145,170,200,.13) 42%, rgba(100,125,155,.05) 65%, transparent 76%);
+            filter: blur(25px);
+            opacity: .85;
+            pointer-events: none;
+            z-index: 2;
+            will-change: transform;
+        }
+
+        .cloud-one { top: 18%; animation: cloudFlow 38s linear infinite; }
+        .cloud-two { top: 48%; width: 500px; height: 150px; animation: cloudFlow 50s linear -18s infinite; }
+        .cloud-three { top: 75%; width: 350px; height: 110px; animation: cloudFlow 60s linear -30s infinite; }
+
+        @keyframes cloudFlow {
+            from { transform: translate3d(0, 0, 0) scale(.9); }
+            50% { transform: translate3d(55vw, 25px, 0) scale(1.1); }
+            to { transform: translate3d(calc(100vw + 1050px), -10px, 0) scale(.95); }
+        }
+
+        /* NAVIGATION */
+
+        .journal-nav {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 7%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #e6d4ad;
+        }
+
+        .back-link {
+            color: #c5c5c5;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: #f5dfaa;
+        }
+
+        /* MAIN */
+
+        .journal-container {
+            position: relative;
+            z-index: 5;
+            max-width: 1100px;
+            margin: 35px auto 80px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: #c7ae7d;
+            letter-spacing: 4px;
+            font-size: 10px;
+        }
+
+        .journal-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 400;
+            margin-top: 12px;
+        }
+
+        .journal-subtitle {
+            color: #aab3c0;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* JOURNAL BOOK */
+
+        .book {
+            display: flex;
+            max-width: 1100px;
+            min-height: 660px;
+            margin: 55px auto 0;
+            border-radius: 12px;
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.4),
+                0 0 35px rgba(214,183,121,.08);
+        }
+
+        .book-left {
+            width: 50%;
+            background: linear-gradient(135deg, #e6d8bd, #d5c3a1);
+            padding: 45px 35px;
+            color: #5b503e;
+            position: relative;
+            border-right: 2px solid rgba(100,75,45,.15);
+        }
+
+        .book-right {
+            width: 50%;
+            background: linear-gradient(135deg, #f7f0df, #e9ddc5);
+            padding: 45px 35px;
+            color: #4c4438;
+            text-align: left;
+        }
+
+        .book-left::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 15px;
+            background: linear-gradient(
+                90deg,
+                rgba(80,60,35,.15),
+                transparent
+            );
+            pointer-events: none;
+        }
+
+        .book-label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #88775a;
+        }
+
+        .book-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            line-height: 1.4;
+            margin-top: 35px;
+            font-weight: 500;
+        }
+
+        .book-quote {
+            font-family: 'Caveat', cursive;
+            font-size: 25px;
+            line-height: 1.5;
+            margin-top: 25px;
+            color: #85704e;
+        }
+
+        .book-footer {
+            position: absolute;
+            bottom: 28px;
+            left: 35px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #8c7b5c;
+        }
+
+        /* RIGHT PAGE */
+
+        .date-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #9b8765;
+        }
+
+        .today-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-top: 8px;
+            color: #514432;
+        }
+
+        .page-divider {
+            height: 1px;
+            background: rgba(100,80,50,.2);
+            margin: 20px 0 25px;
+        }
+
+        /* FORM */
+
+        .journal-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .journal-form label {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #897653;
+            margin-bottom: 8px;
+        }
+
+        .journal-form input[type="text"] {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #514432;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(100,80,50,.2);
+            margin-bottom: 22px;
+        }
+
+        .journal-form textarea {
+            width: 100%;
+            height: 175px;
+            resize: vertical;
+            border: none;
+            outline: none;
+
+            background:
+                repeating-linear-gradient(
+                    transparent,
+                    transparent 31px,
+                    rgba(120,100,70,.2) 32px
+                );
+
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            line-height: 32px;
+            color: #514432;
+        }
+
+        .journal-form textarea::placeholder {
+            color: #a99a7e;
+        }
+
+        /* PHOTO */
+
+        .photo-upload {
+            margin-top: 20px;
+        }
+
+        .photo-upload label {
+            display: inline-block;
+            cursor: pointer;
+            padding: 10px 15px;
+            border: 1px dashed #b5a17c;
+            border-radius: 7px;
+            font-size: 11px;
+            color: #796747;
+            transition: .3s;
+        }
+
+        .photo-upload label:hover {
+            background: rgba(190,165,120,.15);
+        }
+
+        .photo-upload input {
+            display: none;
+        }
+
+        .photo-name {
+            font-size: 11px;
+            margin-top: 7px;
+            color: #897653;
+            word-break: break-word;
+        }
+
+        /* SAVE BUTTON */
+
+        .save-button {
+            margin-top: 25px;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 30px;
+
+            background: linear-gradient(
+                135deg,
+                #b99b62,
+                #dfc38d
+            );
+
+            color: #30291e;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .save-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(160,125,65,.25);
+        }
+
+        /* FLASH MESSAGE */
+
+        .flash-message {
+            color: #8a7040;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        /* CALENDAR */
+
+        .book-calendar {
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .calendar-heading {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #88775a;
+            margin-bottom: 12px;
+        }
+
+        .book-calendar input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #b9a47f;
+            border-radius: 7px;
+            background: rgba(255,255,255,.3);
+            color: #514432;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+        }
+
+        .calendar-hint {
+            font-family: 'Caveat', cursive;
+            font-size: 17px;
+            color: #88775a;
+            margin-top: 12px;
+        }
+
+        .saved-dates {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 12px;
+            font-size: 11px;
+            color: #88775a;
+        }
+
+        .saved-dates span {
+            cursor: pointer;
+        }
+
+        .saved-dates span:hover {
+            color: #514432;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+
+            .journal-heading {
+                font-size: 30px;
+            }
+
+            .book {
+                flex-direction: column;
+                margin-top: 35px;
+            }
+
+            .book-left,
+            .book-right {
+                width: 100%;
+            }
+
+            .book-left {
+                min-height: 420px;
+            }
+
+            .book-right {
+                min-height: 480px;
+            }
+
+            .book-footer {
+                bottom: 25px;
+            }
+
+            .moon {
+                width: 60px;
+                height: 60px;
+                right: 8%;
+            }
+
+        }
+
+.delete-button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    width: 100%;
+
+    border: 1px solid #b87970;
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: #a65e55;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.delete-button:hover {
+    background: #a65e55;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+.left-page-photo {
+    margin: 30px auto 0;
+    text-align: center;
+    width: 85%;
+}
+
+.left-page-photo .photo-caption {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #88775a;
+    margin-bottom: 15px;
+}
+
+.left-page-photo img {
+    width: 190px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+    padding: 6px;
+    background: #fffaf0;
+    box-shadow: 0 5px 18px rgba(70, 55, 30, 0.18);
+    cursor: zoom-in;
+    transform: rotate(-2deg);
+}
+
+.left-page-photo .photo-hint {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: #88775a;
+    margin-top: 12px;
+}
+
+
+
+        /* FULL-SCREEN PHOTO VIEWER */
+        .photo-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(5, 10, 20, .92);
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            cursor: zoom-out;
+        }
+
+        .photo-modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .photo-modal button {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            border: 0;
+            background: transparent;
+            color: white;
+            font-size: 36px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 700px) {
+            .smoke-cloud { opacity: .55; }
+            .moon { width: 65px; height: 65px; top: 55px; right: 8%; }
+            .left-page-photo img { max-width: 100%; height: 140px; }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NIGHT BACKGROUND -->
+
+    <div class="night-sky">
+        <div class="moon"></div>
+        <div class="stars"></div>
+    
+
+
+
+<div class="smoke-cloud cloud-one"></div>
+<div class="smoke-cloud cloud-two"></div>
+<div class="smoke-cloud cloud-three"></div>    
+
+</div>
+    <!-- NAVIGATION -->
+
+    <nav class="journal-nav">
+
+        <div class="logo">The Last Page</div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- JOURNAL -->
+
+    <main class="journal-container">
+
+        <span class="eyebrow">A MOMENT JUST FOR YOU</span>
+
+        <h1 class="journal-heading">
+            Your Midnight Journal
+        </h1>
+
+        <p class="journal-subtitle">
+            Some days deserve to be remembered.
+        </p>
+
+
+        <div class="book">
+
+
+            <!-- LEFT PAGE -->
+
+            <div class="book-left">
+
+                <span class="book-label">
+                    THE BOOK OF MEMORIES
+                </span>
+
+                <h2 class="book-title">
+                    Dear<br>
+                    Yesterday,<br>
+                    Thank You.
+                </h2>
+
+                <p class="book-quote">
+                    "Every day leaves a little story behind."
+                </p>
+
+
+                <!-- MEMORY CALENDAR -->
+
+                <div class="book-calendar">
+
+                    <p class="calendar-heading">
+                        YOUR MEMORY CALENDAR
+                    </p>
+
+                    <input
+                        type="date"
+                        id="memoryCalendar"
+                        value="{{ selected_date }}"
+                    >
+
+                    <p class="calendar-hint">
+                        ✧ Select a date to revisit your memories ✧
+                    </p>
+
+                    <div class="saved-dates">
+                        {% for saved_date in saved_dates %}
+                            <span onclick="openMemory('{{ saved_date }}')">
+                                ✦ {{ saved_date }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <!-- SAVED PHOTOGRAPH: OUTSIDE THE DATE LOOP -->
+                <div class="left-page-photo">
+                    <p class="photo-caption">A MOMENT TO REMEMBER ✧</p>
+
+                    {% if entry and entry.photo %}
+                        <img id="photoPreview"
+                             src="{{ url_for('static', filename='uploads/' ~ entry.photo) }}"
+                             onclick="viewPhoto(this.src)"
+                             alt="Saved memory">
+                    {% else %}
+                        <img id="photoPreview"
+                             style="display:none;"
+                             onclick="viewPhoto(this.src)"
+                             alt="Memory preview">
+                    {% endif %}
+
+                    <p class="photo-hint">Your little moment, preserved forever.</p>
+                </div>
+
+
+                <div class="book-footer">
+                    YOUR LIFE · YOUR STORY
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT PAGE -->
+
+            <div class="book-right">
+
+                <span class="date-label">
+                    TONIGHT'S ENTRY
+                </span>
+
+                <h3 class="today-date">
+                    {{ selected_date }}
+                </h3>
+
+                <div class="page-divider"></div>
+
+
+                <!-- CORRECTED JOURNAL FORM -->
+
+                <form
+                    class="journal-form"
+                    action="{{ url_for('today_page') }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    <input
+                        type="hidden"
+                        name="entry_date"
+                        value="{{ selected_date }}"
+                    >
+
+
+                    <!-- TITLE -->
+
+                    <label for="title">
+                        GIVE TODAY A TITLE
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="A day worth remembering..."
+                        maxlength="200"
+                        value="{{ entry.title if entry else '' }}"
+                        required
+                    >
+
+
+                    <!-- CONTENT -->
+
+                    <label for="content">
+                        WRITE YOUR HEART OUT
+                    </label>
+
+                    <textarea
+                        id="content"
+                        name="content"
+                        placeholder="Dear diary, today..."
+                        required
+                    >{{ entry.content if entry else '' }}</textarea>
+
+
+                    <!-- PHOTO UPLOAD -->
+
+                    <div class="photo-upload">
+
+                        <label for="photo">
+                            + Attach a photograph
+                        </label>
+
+                        <input
+                            type="file"
+                            id="photo"
+                            name="photo"
+                            accept=".jpg,.jpeg,.png,.webp"
+                        >
+
+                        <p class="photo-name" id="photoName">
+
+                            {% if entry and entry.photo %}
+
+                                Existing photo: {{ entry.photo }}
+
+                            {% else %}
+
+                                A little picture from today (optional)
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- SAVE BUTTON -->
+
+                    <button type="submit" class="save-button">
+
+                        ✧ Save Today's Memory
+
+                    </button>
+
+                </form>
+
+                {% if entry %}
+
+<form
+    action="{{ url_for('delete_today_memory') }}"
+    method="POST"
+    onsubmit="return confirm('Are you sure you want to erase this memory forever?');"
+>
+
+    <input
+        type="hidden"
+        name="entry_date"
+        value="{{ selected_date }}"
+    >
+
+    <button type="submit" class="delete-button">
+        🗑 Delete This Memory
+    </button>
+
+</form>
+
+{% endif %}
+
+                <!-- FLASH MESSAGE -->
+
+                {% with messages = get_flashed_messages() %}
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <p class="flash-message">
+                                {{ message }}
+                            </p>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        // Open the selected date from the calendar or saved-date list.
+        document.getElementById("memoryCalendar").addEventListener("change", function () {
+            if (this.value) openMemory(this.value);
+        });
+
+        function openMemory(dateValue) {
+            window.location.href = "{{ url_for('today_page') }}?date=" + encodeURIComponent(dateValue);
+        }
+
+        // Show selected filename and preview the newly selected photograph on the left page.
+        document.getElementById("photo").addEventListener("change", function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+
+            document.getElementById("photoName").textContent = file.name;
+            const preview = document.getElementById("photoPreview");
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "inline-block";
+        });
+
+        function viewPhoto(src) {
+            document.getElementById("fullPhoto").src = src;
+            document.getElementById("photoModal").style.display = "flex";
+        }
+
+        function closePhoto() {
+            document.getElementById("photoModal").style.display = "none";
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closePhoto();
+        });
+    </script>
+
+    <!-- FULL-SCREEN PHOTO VIEWER -->
+    <div class="photo-modal" id="photoModal" onclick="closePhoto()">
+        <button type="button" aria-label="Close photo" onclick="closePhoto()">×</button>
+        <img id="fullPhoto" src="" alt="Full-size memory photograph">
+    </div>
+
+</body>
+
+</html>

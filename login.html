@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | The Last Page</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+        <div class="login-card">
+
+            <div class="login-heading">
+                <span>YOUR STORY CONTINUES HERE</span>
+
+                <h1>Welcome<br>back.</h1>
+
+                <p>Your memories are waiting for you.</p>
+            </div>
+
+           <form class="login-form" method="POST" action="/login">
+
+    <label>Username</label>
+    <input type="text" name="username"
+           placeholder="Enter your username" required>
+
+    <label>Password</label>
+    <input type="password" name="password"
+           placeholder="Enter your password" required>
+
+    <button type="submit">
+        Open My Journal →
+    </button>
+
+</form>
+
+            <div class="register-link">
+                <p>New to The Last Page?</p>
+                <a href="/register">Create an account</a>
+            </div>
+
+        </div>
+
+        <p class="login-footer">
+            Every memory has a place. ♡
+        </p>
+
+    </div>
+
+</body>
+</html>
+

@@ -1,0 +1,780 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@400;500;600&display=swap');
+
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    color: #303b59;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(198, 190, 255, 0.7), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(160, 205, 255, 0.6), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(213, 204, 255, 0.6), transparent 40%),
+        linear-gradient(135deg, #e9eaff, #cdd9f1, #e8e5f7);
+
+    overflow-x: hidden;
+}
+
+/* ================= BACKGROUND LIGHT ================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 20%,
+            rgba(255,255,255,0.25) 50%,
+            transparent 80%
+        );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px 8%;
+
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    letter-spacing: 2px;
+
+    color: #46547f;
+    text-decoration: none;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: #56658d;
+
+    padding: 11px 22px;
+
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(12px);
+
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    text-align: center;
+    padding: 95px 20px 75px;
+
+    position: relative;
+}
+
+.eyebrow {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+
+    color: #7182b6;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 500;
+
+    margin-top: 25px;
+
+    background: linear-gradient(
+        120deg,
+        #58658f,
+        #8994d0,
+        #647db5
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero p {
+    margin-top: 20px;
+
+    color: #65718e;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ================= FLOATING ORB ================= */
+
+/* ================= FUTURISTIC ENERGY ORB ================= */
+
+.moon {
+    width: 125px;
+    height: 125px;
+
+    margin: 50px auto 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    isolation: isolate;
+
+    font-size: 55px;
+    color: white;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 35% 30%,
+            #ffffff 0%,
+            #e5e5ff 12%,
+            #b5c5ff 35%,
+            #8d9de2 65%,
+            #6476b9 100%);
+
+    border: 1px solid rgba(255,255,255,0.9);
+
+    box-shadow:
+        inset 0 0 15px rgba(255,255,255,0.9),
+        inset 0 0 35px rgba(150,165,255,0.8),
+        inset -12px -12px 30px rgba(75,91,165,0.5),
+        0 0 20px rgba(143,160,255,0.7),
+        0 0 45px rgba(126,143,255,0.5);
+
+    animation: floatOrb 5s ease-in-out infinite;
+}
+
+/* INNER NEON ENERGY */
+
+.moon::before {
+    content: "";
+
+    position: absolute;
+
+    width: 75%;
+    height: 75%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(255,255,255,0.95) 0%,
+            rgba(178,190,255,0.7) 25%,
+            rgba(143,125,255,0.35) 55%,
+            transparent 75%);
+
+    filter: blur(9px);
+
+    animation: innerGlow 3s ease-in-out infinite;
+
+    z-index: -1;
+}
+
+/* OUTER NEON HALO */
+
+.moon::after {
+    content: "";
+
+    position: absolute;
+
+    width: 155px;
+    height: 155px;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(153,166,255,0.5);
+
+    box-shadow:
+        0 0 15px #a5b4ff,
+        0 0 35px rgba(139,145,255,0.8),
+        0 0 65px rgba(124,139,255,0.5),
+        inset 0 0 20px rgba(170,180,255,0.4);
+
+    animation: outerGlow 3s ease-in-out infinite;
+
+    z-index: -2;
+}
+
+/* FLOATING MOVEMENT */
+
+@keyframes floatOrb {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-15px) scale(1.04);
+    }
+}
+
+/* INNER LIGHT PULSING */
+
+@keyframes innerGlow {
+
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* OUTER NEON PULSING */
+
+@keyframes outerGlow {
+
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+/* ================= SECTION ================= */
+
+.create-section,
+.saved-section {
+    width: 85%;
+    max-width: 1100px;
+
+    margin: 45px auto;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading span {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    color: #8290c0;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    font-weight: 500;
+
+    margin-top: 12px;
+
+    color: #424f75;
+}
+
+.section-heading p {
+    margin-top: 10px;
+    color: #77819c;
+    line-height: 1.7;
+}
+
+/* ================= FORM GLASS CARD ================= */
+
+.capsule-form {
+    padding: 45px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.38);
+
+    backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,0.8);
+
+    box-shadow:
+        0 20px 60px rgba(105,120,170,0.12),
+        inset 0 1px 1px rgba(255,255,255,0.8);
+}
+
+.capsule-form label {
+    display: block;
+
+    margin: 22px 0 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #59678c;
+}
+
+.capsule-form input,
+.capsule-form textarea {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    border-radius: 13px;
+
+    border: 1px solid rgba(145,159,205,0.3);
+
+    background: rgba(255,255,255,0.55);
+
+    color: #3d496b;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.capsule-form textarea {
+    resize: vertical;
+}
+
+.capsule-form input:focus,
+.capsule-form textarea:focus {
+    border-color: #899be0;
+
+    box-shadow:
+        0 0 0 4px rgba(143,158,226,0.15),
+        0 0 20px rgba(147,164,235,0.2);
+
+    background: rgba(255,255,255,0.85);
+}
+
+.capsule-form input::placeholder,
+.capsule-form textarea::placeholder {
+    color: #a0a9bf;
+}
+
+/* ================= SEAL BUTTON ================= */
+
+.seal-btn {
+    margin-top: 30px;
+
+    padding: 16px 30px;
+
+    border: none;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        120deg,
+        #7889c5,
+        #9a92d5,
+        #819ed4
+    );
+
+    color: white;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(119,137,197,0.3);
+
+    transition: 0.3s;
+}
+
+.seal-btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 35px rgba(119,137,197,0.45);
+}
+
+/* ================= SAVED CAPSULES ================= */
+
+.capsule-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+    gap: 25px;
+}
+
+.capsule-card {
+    padding: 28px;
+
+    border-radius: 22px;
+
+    background: rgba(255,255,255,0.4);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.8);
+
+    box-shadow: 0 15px 40px rgba(103,119,168,0.1);
+
+    transition: 0.3s;
+}
+
+.capsule-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 20px 45px rgba(103,119,168,0.2);
+}
+
+.capsule-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #dce2ff,
+        #c8dafa
+    );
+
+    color: #687cb5;
+
+    font-size: 23px;
+
+    margin-bottom: 20px;
+}
+
+.capsule-card h3 {
+    font-size: 19px;
+    font-weight: 600;
+
+    color: #48577d;
+}
+
+.open-date {
+    margin-top: 12px;
+
+    color: #8590aa;
+    font-size: 12px;
+}
+
+.status {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 8px 13px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status.unlocked {
+    color: #4e8b85;
+    background: rgba(135,214,190,0.2);
+}
+
+.status.locked {
+    color: #7781ad;
+    background: rgba(158,170,224,0.2);
+}
+
+.locked-text {
+    margin-top: 15px;
+
+    font-size: 13px;
+    color: #8992aa;
+    line-height: 1.6;
+}
+
+.capsule-message {
+    margin-top: 20px;
+
+    padding: 18px;
+
+    border-radius: 13px;
+
+    background: rgba(255,255,255,0.5);
+
+    color: #586580;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+}
+
+/* ================= DELETE BUTTON ================= */
+
+.delete-btn {
+    margin-top: 22px;
+
+    padding: 10px 17px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(211,130,150,0.35);
+
+    background: rgba(255,225,232,0.4);
+
+    color: #b46e85;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: #f4dce5;
+    transform: translateY(-2px);
+}
+
+/* ================= EMPTY STATE ================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 65px 20px;
+
+    border-radius: 22px;
+
+    background: rgba(255,255,255,0.35);
+
+    border: 1px solid rgba(255,255,255,0.7);
+}
+
+.empty-state div {
+    font-size: 40px;
+    color: #899bd1;
+}
+
+.empty-state h3 {
+    margin-top: 15px;
+    color: #59678c;
+}
+
+.empty-state p {
+    margin-top: 10px;
+    color: #8992aa;
+    font-size: 14px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .hero {
+        padding: 70px 20px 50px;
+    }
+
+    .create-section,
+    .saved-section {
+        width: 90%;
+    }
+
+    .capsule-form {
+        padding: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .back-btn {
+        font-size: 12px;
+        padding: 9px 13px;
+    }
+}
+
+/* ================= REALISTIC ELECTRIC ENERGY ================= */
+
+.moon {
+    overflow: visible;
+}
+
+/* Lightning container */
+
+.lightning {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 0 3px #ffffff)
+        drop-shadow(0 0 7px #a9baff)
+        drop-shadow(0 0 12px #8b82ff);
+}
+
+/* Individual lightning bolts */
+
+.bolt {
+    fill: none;
+
+    stroke: #ffffff;
+    stroke-width: 2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    opacity: 0;
+
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+/* First electrical flash */
+
+.bolt-one {
+    animation: lightningStrike 3.8s infinite;
+}
+
+/* Second electrical flash */
+
+.bolt-two {
+    stroke: #c7caff;
+    stroke-width: 1.5;
+
+    animation: lightningStrike 4.6s infinite 1.2s;
+}
+
+/* Third electrical flash */
+
+.bolt-three {
+    stroke: #e3dcff;
+    stroke-width: 1.5;
+
+    animation: lightningStrike 5.2s infinite 2.4s;
+}
+
+/* Lightning flickering */
+
+@keyframes lightningStrike {
+
+    0%, 8%, 100% {
+        opacity: 0;
+        stroke-dashoffset: 100;
+    }
+
+    9% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
+
+    11% {
+        opacity: 0.2;
+    }
+
+    13% {
+        opacity: 1;
+    }
+
+    15% {
+        opacity: 0;
+    }
+
+    17% {
+        opacity: 0.8;
+        stroke-dashoffset: 0;
+    }
+
+    20%, 90% {
+        opacity: 0;
+    }
+}
+
+/* Occasional energy flash around the orb */
+
+.moon {
+    animation:
+        floatOrb 5s ease-in-out infinite,
+        energyFlash 6s ease-in-out infinite;
+}
+
+@keyframes energyFlash {
+
+    0%, 85%, 100% {
+        filter: brightness(1);
+        box-shadow:
+            inset 0 0 15px rgba(255,255,255,0.9),
+            inset 0 0 35px rgba(150,165,255,0.8),
+            inset -12px -12px 30px rgba(75,91,165,0.5),
+            0 0 20px rgba(143,160,255,0.7),
+            0 0 45px rgba(126,143,255,0.5);
+    }
+
+    88% {
+        filter: brightness(1.5);
+        box-shadow:
+            0 0 30px #ffffff,
+            0 0 60px #a9baff,
+            0 0 100px #8b82ff;
+    }
+
+    91% {
+        filter: brightness(1);
+    }
+}
+
+/* ==========================================
+   REALISTIC MOVING AURORA BACKGROUND
+========================================== */
+
+
+#auroraCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 1;
+}
+
+.navbar,
+.hero,
+.create-section,
+.saved-section {
+    position: relative;
+    z-index: 2;
+}

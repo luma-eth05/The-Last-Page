@@ -38,7 +38,7 @@ app = Flask(
     static_url_path="/assets"
 )
 
-app.secret_key = "lastpage_secret_key_change_this"
+app.secret_key = os.getenv("SECRET_KEY")
 
 
 # ==========================================
@@ -72,10 +72,12 @@ def allowed_file(filename):
 def get_db_connection():
 
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="lastpage_db"
+        host=os.getenv("TIDB_HOST"),
+        port=int(os.getenv("TIDB_PORT", 4000)),
+        user=os.getenv("TIDB_USER"),
+        password=os.getenv("TIDB_PASSWORD"),
+        database=os.getenv("TIDB_DATABASE"),
+        ssl_disabled=False
     )
 
 
@@ -1174,12 +1176,7 @@ def time_capsule():
 
     user_id = session["user_id"]
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="lastpage_db"
-    )
+    conn = get_db_connection()
 
     cursor = conn.cursor(dictionary=True)
 
@@ -1249,13 +1246,7 @@ def delete_capsule(capsule_id):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="lastpage_db"
-    )
-
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -1284,12 +1275,7 @@ def keeper():
 
     user_id = session["user_id"]
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="lastpage_db"
-    )
+    conn = get_db_connection()
 
     cursor = conn.cursor(dictionary=True)
 
@@ -1317,12 +1303,7 @@ def keeper():
 
 def get_user_memories(user_id):
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="lastpage_db"
-    )
+    conn = get_db_connection()
 
     cursor = conn.cursor(dictionary=True)
 
@@ -1398,12 +1379,7 @@ def keeper_chat():
     if len(user_message) > 3000:
         return {"error": "Message is too long."}, 400
 
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="lastpage_db"
-    )
+    conn = get_db_connection()
 
     cursor = conn.cursor(dictionary=True)
 
